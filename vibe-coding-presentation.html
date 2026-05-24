@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding Pédagogique - Guide Interactif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #f8f9fa;
+            --color-bg-alt: #ffffff;
+            --color-primary: #007acc;
+            --color-secondary: #4ec9b0;
+            --color-accent: #f92672;
+            --color-purple: #c678dd;
+            --color-yellow: #e5c07b;
+            --color-green: #98c379;
+            --color-text: #2c3e50;
+            --color-text-dim: #6c757d;
+            --color-border: #e9ecef;
+            --font-display: 'Fredoka', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Code Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 20px, var(--color-border) 20px, var(--color-border) 21px),
+                repeating-linear-gradient(90deg, transparent, transparent 20px, var(--color-border) 20px, var(--color-border) 21px);
+            animation: slidePattern 60s linear infinite;
+        }
+
+        .bg-pattern::before {
+            content: '< > { } [ ] ( ) => == != <= >= && || function const let var class return if else for while try catch async await import export';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--color-border);
+            opacity: 0.5;
+            word-wrap: break-word;
+            padding: 20px;
+            animation: float 120s linear infinite;
+        }
+
+        @keyframes slidePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+        }
+
+        .hero::before {
+            content: '<html>';
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            font-family: var(--font-mono);
+            font-size: 8rem;
+            color: var(--color-primary);
+            opacity: 0.08;
+            animation: float 20s ease-in-out infinite;
+            font-weight: 700;
+        }
+
+        .hero::after {
+            content: '</html>';
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            font-family: var(--font-mono);
+            font-size: 8rem;
+            color: var(--color-secondary);
+            opacity: 0.08;
+            animation: float 25s ease-in-out infinite reverse;
+            font-weight: 700;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(5deg); }
+        }
+
+        .code-decoration {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .code-decoration:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            color: var(--color-accent);
+            animation: typing 4s steps(20) infinite;
+        }
+
+        .code-decoration:nth-child(2) {
+            top: 40%;
+            right: 15%;
+            color: var(--color-purple);
+            animation: typing 5s steps(25) infinite 1s;
+        }
+
+        .code-decoration:nth-child(3) {
+            bottom: 30%;
+            left: 20%;
+            color: var(--color-green);
+            animation: typing 6s steps(30) infinite 2s;
+        }
+
+        @keyframes typing {
+            0%, 100% { width: 0; }
+            50% { width: 100%; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1000px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--color-bg-alt);
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            animation: slideIn 0.8s ease-out;
+            box-shadow: 0 4px 20px rgba(0, 122, 204, 0.15);
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            position: relative;
+        }
+
+        .hero-badge::before {
+            content: '//';
+            position: absolute;
+            left: 0.5rem;
+            opacity: 0.5;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.8s ease-out 0.2s both;
+            color: var(--color-text);
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+            font-family: var(--font-mono);
+            position: relative;
+        }
+
+        .hero h1 span::before {
+            content: '<';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--color-accent);
+            opacity: 0.6;
+            -webkit-text-fill-color: var(--color-accent);
+        }
+
+        .hero h1 span::after {
+            content: '/>';
+            position: absolute;
+            right: -2rem;
+            color: var(--color-accent);
+            opacity: 0.6;
+            -webkit-text-fill-color: var(--color-accent);
+        }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--color-text-dim);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            animation: slideIn 0.8s ease-out 0.4s both;
+        }
+
+        .hero-subtitle strong {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideIn 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 122, 204, 0.3);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-primary::before {
+            content: '>';
+            position: absolute;
+            left: 1rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+            left: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0, 122, 204, 0.4);
+            padding-left: 3rem;
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-alt);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary::after {
+            content: '{ }';
+            position: absolute;
+            right: 1rem;
+            font-family: var(--font-mono);
+            opacity: 0.5;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0, 122, 204, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            background: var(--color-bg-alt);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+        }
+
+        .section-tag::before {
+            content: '// ';
+            opacity: 0.5;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--color-text-dim);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* What is Vibe Coding */
+        .definition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .definition-card {
+            background: var(--color-bg-alt);
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .definition-card::before {
+            content: '//';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            color: var(--color-border);
+            opacity: 0.3;
+        }
+
+        .definition-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.4s ease;
+        }
+
+        .definition-card:hover::after {
+            transform: scaleY(1);
+        }
+
+        .definition-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 30px rgba(0, 122, 204, 0.15);
+        }
+
+        .definition-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .definition-card h3 {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .definition-card h3::before {
+            content: 'function ';
+            color: var(--color-purple);
+            font-size: 0.9rem;
+        }
+
+        .definition-card h3::after {
+            content: '() {';
+            color: var(--color-text-dim);
+            opacity: 0.5;
+        }
+
+        .definition-card p {
+            color: var(--color-text-dim);
+            line-height: 1.8;
+            padding-left: 1rem;
+            border-left: 2px solid var(--color-border);
+        }
+
+        .definition-card p::after {
+            content: '\A}';
+            white-space: pre;
+            display: block;
+            font-family: var(--font-mono);
+            color: var(--color-text-dim);
+            opacity: 0.3;
+            margin-top: 0.5rem;
+            margin-left: -1rem;
+        }
+
+        /* Examples Section */
+        .examples-section {
+            background: linear-gradient(180deg, var(--color-bg), #f0fff4);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .example-card {
+            background: var(--color-bg-alt);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid var(--color-border);
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .example-card::before {
+            content: '<component>';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: white;
+            opacity: 0.6;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-secondary);
+            box-shadow: 0 15px 40px rgba(78, 201, 176, 0.2);
+        }
+
+        .example-preview {
+            height: 250px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .example-preview::before {
+            content: '{ ... }';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            color: white;
+            opacity: 0.2;
+        }
+
+        .example-preview::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255, 255, 255, 0.05) 20px, rgba(255, 255, 255, 0.05) 21px),
+                repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(255, 255, 255, 0.05) 20px, rgba(255, 255, 255, 0.05) 21px);
+        }
+
+        .example-preview.kenya {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .example-preview.emotions {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .example-content {
+            padding: 2rem;
+            background: var(--color-bg-alt);
+        }
+
+        .example-badge {
+            display: inline-block;
+            background: var(--color-bg);
+            color: var(--color-primary);
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+            border: 1px solid var(--color-border);
+        }
+
+        .example-badge::before {
+            content: '//';
+            margin-right: 0.5rem;
+            opacity: 0.5;
+        }
+
+        .example-card h3 {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        .example-card h3::before {
+            content: 'const ';
+            color: var(--color-purple);
+            font-size: 1rem;
+        }
+
+        .example-card h3::after {
+            content: ' = () => {';
+            color: var(--color-text-dim);
+            font-size: 1rem;
+        }
+
+        .example-description {
+            color: var(--color-text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            padding-left: 1rem;
+            border-left: 3px solid var(--color-border);
+        }
+
+        .example-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .example-features li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--color-text-dim);
+            font-size: 0.95rem;
+        }
+
+        .example-features li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--color-secondary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: var(--font-mono);
+        }
+
+        .example-features::after {
+            content: '}';
+            display: block;
+            font-family: var(--font-mono);
+            color: var(--color-text-dim);
+            opacity: 0.3;
+            margin-top: 0.5rem;
+        }
+
+        /* Create Your Own */
+        .create-section {
+            background: linear-gradient(180deg, #f0fff4, #fff5f5);
+        }
+
+        .create-container {
+            text-align: center;
+            background: var(--color-bg-alt);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            border: 2px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .create-container::before {
+            content: 'class VibeCoding extends PedagogicalTool { constructor() { super(); } }';
+            position: absolute;
+            top: 1rem;
+            left: 0;
+            right: 0;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-border);
+            opacity: 0.3;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .create-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-purple));
+            animation: slideGradient 3s ease infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes slideGradient {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 0%; }
+        }
+
+        .create-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .create-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .create-container h2 {
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .create-container h2::before {
+            content: '// ';
+            color: var(--color-primary);
+            font-family: var(--font-mono);
+        }
+
+        .create-description {
+            font-size: 1.2rem;
+            color: var(--color-text-dim);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .tool-preview {
+            background: var(--color-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border: 2px solid var(--color-border);
+        }
+
+        .tool-preview h3 {
+            font-family: var(--font-mono);
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+        }
+
+        .tool-preview h3::before {
+            content: '<App ';
+            color: var(--color-purple);
+        }
+
+        .tool-preview h3::after {
+            content: ' />';
+            color: var(--color-purple);
+        }
+
+        .tool-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .tool-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--color-bg-alt);
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .tool-feature-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .tool-feature h4 {
+            font-family: var(--font-mono);
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .tool-feature h4::before {
+            content: '{ ';
+            opacity: 0.5;
+        }
+
+        .tool-feature h4::after {
+            content: ' }';
+            opacity: 0.5;
+        }
+
+        .tool-feature p {
+            color: var(--color-text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Resources Section */
+        .resources-section {
+            background: linear-gradient(180deg, #fff5f5, var(--color-bg));
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resource-card {
+            background: var(--color-bg-alt);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px solid var(--color-border);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .resource-card::before {
+            content: 'import';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-purple);
+            opacity: 0.3;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-purple);
+            box-shadow: 0 10px 30px rgba(198, 120, 221, 0.15);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .resource-card h3 {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-purple);
+            font-weight: 700;
+        }
+
+        .resource-card p {
+            color: var(--color-text-dim);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--color-bg-alt);
+            margin-top: 4rem;
+            border-top: 2px solid var(--color-border);
+        }
+
+        footer p {
+            color: var(--color-text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-family: var(--font-mono);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a::before {
+            content: '>';
+            margin-right: 0.3rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .examples-grid,
+            .definition-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Innovation Pédagogique</div>
+            <h1>Le <span>Vibe Coding</span> Pédagogique</h1>
+            <p class="hero-subtitle">
+                Transformez vos idées pédagogiques en <strong>outils numériques fonctionnels</strong> 
+                grâce à l'intelligence artificielle, sans compétences techniques requises.
+            </p>
+            <div class="cta-buttons">
+                <a href="#examples" class="btn btn-primary">
+                    🚀 Voir les exemples
+                </a>
+                <a href="#create" class="btn btn-secondary">
+                    ✨ Créer mon outil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Vibe Coding -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Qu'est-ce que c'est ?</div>
+                <h2>Le Vibe Coding en 3 concepts</h2>
+                <p class="section-description">
+                    Une approche révolutionnaire qui rend la création d'outils numériques accessible à tous les enseignants
+                </p>
+            </div>
+
+            <div class="definition-grid">
+                <div class="definition-card fade-in">
+                    <span class="definition-icon">💬</span>
+                    <h3>Programmation Conversationnelle</h3>
+                    <p>
+                        Décrivez vos besoins en langage naturel à une IA (comme Claude, ChatGPT, etc.). 
+                        Pas besoin de connaître la syntaxe de programmation : vous expliquez ce que vous voulez, 
+                        l'IA génère le code pour vous.
+                    </p>
+                </div>
+
+                <div class="definition-card fade-in">
+                    <span class="definition-icon">🔄</span>
+                    <h3>Itération Rapide</h3>
+                    <p>
+                        Testez, améliorez et affinez votre outil en temps réel. Chaque modification se fait 
+                        par conversation : "Peux-tu ajouter un bouton ?", "Change la couleur en bleu", 
+                        "Ajoute un système de score"...
+                    </p>
+                </div>
+
+                <div class="definition-card fade-in">
+                    <span class="definition-icon">⚡</span>
+                    <h3>Prototypes Fonctionnels</h3>
+                    <p>
+                        En quelques minutes, obtenez un outil HTML/JavaScript fonctionnel et prêt à l'emploi. 
+                        Pas de serveur, pas d'installation : un simple fichier HTML que vous ouvrez dans un navigateur.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="examples" class="examples-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Mes Réalisations</div>
+                <h2>Exemples Concrets</h2>
+                <p class="section-description">
+                    Découvrez deux outils pédagogiques créés avec le Vibe Coding
+                </p>
+            </div>
+
+            <div class="examples-grid">
+                <!-- Kenya Example -->
+                <div class="example-card fade-in">
+                    <div class="example-preview kenya">
+                        🦒
+                    </div>
+                    <div class="example-content">
+                        <span class="example-badge">Anglais • Cycle 3</span>
+                        <h3>Kenya Vocabulary Learning</h3>
+                        <p class="example-description">
+                            Une activité d'écoute interactive en anglais sur le thème du Kenya, 
+                            intégrant du vocabulaire, des images et de l'audio pour une immersion totale.
+                        </p>
+                        <ul class="example-features">
+                            <li>Vocabulaire illustré avec prononciation audio</li>
+                            <li>Interface bilingue français/anglais</li>
+                            <li>Conçu pour les élèves de primaire</li>
+                            <li>Intégration d'éléments culturels du Kenya</li>
+                        </ul>
+                        <a href="https://kenyavoca.my.canva.site/" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            🔗 Voir le projet
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Emotions Example -->
+                <div class="example-card fade-in">
+                    <div class="example-preview emotions">
+                        😊
+                    </div>
+                    <div class="example-content">
+                        <span class="example-badge">Émotions • Cycles 2-3</span>
+                        <h3>Jeu des 7 Familles Émotions</h3>
+                        <p class="example-description">
+                            Un jeu de cartes interactif bilingue pour développer l'intelligence émotionnelle 
+                            et l'apprentissage du vocabulaire des émotions en anglais.
+                        </p>
+                        <ul class="example-features">
+                            <li>Jeu de retournement de cartes recto/verso</li>
+                            <li>Audio au survol pour la prononciation</li>
+                            <li>Design visuel adapté aux enfants</li>
+                            <li>Support de l'empathie et de l'identification émotionnelle</li>
+                        </ul>
+                        <a href="https://kenyavoca.my.canva.site/7-families-emotions" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            🔗 Voir le projet
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Your Own -->
+    <section id="create" class="create-section">
+        <div class="container">
+            <div class="create-container fade-in">
+                <div class="create-icon">🎨</div>
+                <h2>Créez Votre Propre Outil</h2>
+                <p class="create-description">
+                    Marie-Claude Hoyer a développé un guide complet pour vous accompagner dans la création 
+                    de vos propres outils pédagogiques avec le Vibe Coding. Découvrez son interface 
+                    intuitive et commencez à développer dès aujourd'hui !
+                </p>
+
+                <div class="tool-preview">
+                    <h3 style="font-family: var(--font-display); color: var(--color-accent); margin-bottom: 2rem;">
+                        Guide Vibe Coding Pédagogique
+                    </h3>
+                    
+                    <div class="tool-features">
+                        <div class="tool-feature">
+                            <div class="tool-feature-icon">📚</div>
+                            <div>
+                                <h4>Tutoriels Pas-à-Pas</h4>
+                                <p>Instructions détaillées pour démarrer votre premier projet</p>
+                            </div>
+                        </div>
+                        <div class="tool-feature">
+                            <div class="tool-feature-icon">🛠️</div>
+                            <div>
+                                <h4>Générateur Interactif</h4>
+                                <p>Interface pour structurer et générer votre application</p>
+                            </div>
+                        </div>
+                        <div class="tool-feature">
+                            <div class="tool-feature-icon">💡</div>
+                            <div>
+                                <h4>Exemples de Prompts</h4>
+                                <p>Modèles de conversations efficaces avec l'IA</p>
+                            </div>
+                        </div>
+                        <div class="tool-feature">
+                            <div class="tool-feature-icon">🎯</div>
+                            <div>
+                                <h4>Best Practices</h4>
+                                <p>Conseils et astuces pour optimiser vos créations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://mchoyer.forge.apps.education.fr/eduvibe/" target="_blank" class="btn btn-primary" style="margin-top: 2rem;">
+                        🚀 Accéder au Guide Complet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Pour Aller Plus Loin</div>
+                <h2>Ressources Complémentaires</h2>
+                <p class="section-description">
+                    Articles, tutoriels et communautés pour approfondir vos connaissances
+                </p>
+            </div>
+
+            <div class="resources-grid">
+                <a href="https://www.ludomag.com/2026/03/03/le-vibe-coding-au-service-de-lingenierie-pedagogique/" target="_blank" class="resource-card fade-in">
+                    <span class="resource-icon">📰</span>
+                    <h3>Article Ludomag</h3>
+                    <p>Le vibe coding au service de l'ingénierie pédagogique</p>
+                </a>
+
+                <a href="https://www.cafepedagogique.net/2026/03/10/gregory-michnik-le-vibe-coding-au-service-de-lenseignement-des-svt/" target="_blank" class="resource-card fade-in">
+                    <span class="resource-icon">🧬</span>
+                    <h3>Café Pédagogique</h3>
+                    <p>Témoignage d'un enseignant de SVT utilisant le Vibe Coding</p>
+                </a>
+
+                <a href="https://vibe-coding-educativo.github.io/" target="_blank" class="resource-card fade-in">
+                    <span class="resource-icon">🌍</span>
+                    <h3>Communauté Internationale</h3>
+                    <p>Vibe Coding Educativo - Groupe et ressources collaboratives</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Créé avec ❤️ et 🤖 grâce au Vibe Coding</p>
+        <p style="font-size: 0.9rem; opacity: 0.7;">
+            "L'IA ne remplace pas votre expertise pédagogique, elle la redéfinit et l'amplifie."
+        </p>
+        <div class="footer-links">
+            <a href="#about">À propos</a>
+            <a href="#examples">Exemples</a>
+            <a href="#create">Créer</a>
+            <a href="https://mchoyer.forge.apps.education.fr/eduvibe/" target="_blank">Guide Complet</a>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / window.innerHeight);
+            }
+        });
+    </script>
+</body>
+</html>
